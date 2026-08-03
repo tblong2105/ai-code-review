@@ -1,7 +1,7 @@
 # Vue Review — Mandatory
 
 Apply when reviewing Vue components (`<script setup>` / Options API). Report
-language follows `ai-code-review/config/ai-review.yaml`; technical terms in English.
+language follows `.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Reactivity** — `ref`/`reactive` used correctly; no mutation of props; no

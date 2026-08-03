@@ -1,7 +1,7 @@
 # Business Review — Mandatory
 
 Review the changed code against the business domain rules it touches. Report
-language follows `ai-code-review/config/ai-review.yaml`; technical terms in English.
+language follows `.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Domain rules** — the change must not violate known business rules (amounts,

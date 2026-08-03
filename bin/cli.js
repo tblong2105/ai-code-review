@@ -5,13 +5,13 @@
  * @tabilo/ai-code-review — CLI for the ai-code-review Agent Skills package.
  *
  * Commands:
- *   setup [--dir <p>] [--force|-f]  copy the ai-code-review/ payload into a repo
+ *   setup [--dir <p>] [--force|-f]  copy the .ai-code-review/ payload into a repo
  *                                    + install the /ai-review* Agent Skills
  *   doctor [--dir <p>]               verify payload + skills
  *   list   [--dir <p>]               list packs and their activation state
  *   add <pack> [--dir <p>]           activate a pack
  *   context [--dir <p>] [--target <b>] [--source <b>] [--scope <m>]
- *                                    generate ai-code-review/out/context.md (cross-platform)
+ *                                    generate .ai-code-review/out/context.md (cross-platform)
  *   open-report [--dir <p>]          open the last report in the default browser
  *   help
  */

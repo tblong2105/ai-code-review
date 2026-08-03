@@ -22,7 +22,7 @@ argument-hint: ""
 - `severity:<critical|high|medium>` — exit-gate override
 - `pack:<java|react|vue|angular>` — force a pack
 
-Precedence: **token > ai-code-review/config/ai-review.yaml > built-in default**.
+Precedence: **token > .ai-code-review/config/ai-review.yaml > built-in default**.
 
 ## Examples
 - `/ai-review` — review current branch vs `develop`
@@ -32,7 +32,7 @@ Precedence: **token > ai-code-review/config/ai-review.yaml > built-in default**.
 
 ## Before reviewing
 Run once at the repo root: `npx @tabilo/ai-code-review setup`
-then reload VS Code. `ai-code-review/` may be gitignored — always read it with
+then reload VS Code. `.ai-code-review/` may be gitignored — always read it with
 `includeIgnoredFiles: true`.
 
 ## CLI
@@ -40,5 +40,5 @@ then reload VS Code. `ai-code-review/` may be gitignored — always read it with
 - `doctor` — check payload, config, packs, skills
 - `list` — show packs and their activation state
 - `add <pack>` — activate a pack
-- `context [--target <b>] [--scope <m>]` — regenerate `ai-code-review/out/context.md`
+context [--target <b>] [--scope <m>] — regenerate `.ai-code-review/out/context.md`
 - `open-report` — open the last report in the browser

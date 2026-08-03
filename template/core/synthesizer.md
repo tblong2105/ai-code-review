@@ -1,6 +1,6 @@
 # Review Synthesizer — Mandatory
 
-Read this before writing `ai-code-review/out/review-report.md`.
+Read this before writing `.ai-code-review/out/review-report.md`.
 
 ## 1. Merge and dedupe
 
@@ -18,7 +18,7 @@ Read this before writing `ai-code-review/out/review-report.md`.
 
 ## 3. Verify before writing
 
-- Every `file:line` must exist verbatim in `ai-code-review/out/context.md`.
+- Every `file:line` must exist verbatim in `.ai-code-review/out/context.md`.
 - Every finding has all 5 parts: **Area**, **Finding**, **Suggestion**,
   **Solution**, **Tests**.
 - No finding references code that was not in the diff (context.md).
@@ -31,12 +31,12 @@ Read this before writing `ai-code-review/out/review-report.md`.
 
 ## 5. Language
 
-- Follow `ai-code-review/config/ai-review.yaml` → `reportLanguage` (`en` | `vi`).
+- Follow `.ai-code-review/config/ai-review.yaml` → `reportLanguage` (`en` | `vi`).
 - Technical terms stay in English (file/class/method names, paths, CLI commands,
   severity labels, C0/C1, JaCoCo, GitNexus, CodeGraph).
 
 ## 6. Structure
 
-Follow `ai-code-review/core/report-template.md` exactly. Fill every section —
+Follow `.ai-code-review/core/report-template.md` exactly. Fill every section —
 write "N/A" or explain in Limitations when data is unavailable. Never leave a
 section empty without a reason.

@@ -36,7 +36,7 @@ function cleanup(dir) {
 }
 
 function readConfig(repo) {
-  return fs.readFileSync(path.join(repo, 'ai-code-review', 'config', 'ai-review.yaml'), 'utf8');
+  return fs.readFileSync(path.join(repo, '.ai-code-review', 'config', 'ai-review.yaml'), 'utf8');
 }
 
 test('help exits 0 and lists commands', () => {
@@ -67,17 +67,17 @@ test('setup copies payload and installs skills flat (name == dir)', () => {
 
     // payload
     for (const f of [
-      'ai-code-review/core/workflow.md',
-      'ai-code-review/core/synthesizer.md',
-      'ai-code-review/core/impact-analysis.md',
-      'ai-code-review/core/report-template.md',
-      'ai-code-review/core/pr-comment.md',
-      'ai-code-review/packs/java/pack.yaml',
-      'ai-code-review/config/ai-review.yaml',
+      '.ai-code-review/core/workflow.md',
+      '.ai-code-review/core/synthesizer.md',
+      '.ai-code-review/core/impact-analysis.md',
+      '.ai-code-review/core/report-template.md',
+      '.ai-code-review/core/pr-comment.md',
+      '.ai-code-review/packs/java/pack.yaml',
+      '.ai-code-review/config/ai-review.yaml',
     ]) {
       assert.ok(fs.existsSync(path.join(repo, f)), `missing ${f}`);
     }
-    assert.ok(fs.existsSync(path.join(repo, 'ai-code-review', 'out')));
+    assert.ok(fs.existsSync(path.join(repo, '.ai-code-review', 'out')));
 
     // skills installed FLAT under <skills>/<name>/SKILL.md (no namespace folder)
     for (const name of SKILL_NAMES) {
@@ -105,14 +105,38 @@ test('setup is idempotent and does not clobber existing payload without --force'
     assert.strictEqual(r.status, 0, r.stderr);
 
     // user file inside payload must survive a re-run
-    fs.writeFileSync(path.join(repo, 'ai-code-review', 'core', 'custom.md'), '# mine\n');
-    fs.writeFileSync(path.join(repo, 'ai-code-review', 'config', 'ai-review.yaml'), 'reportLanguage: vi\ndefaultTarget: develop\nactivePacks: []\n');
+    fs.writeFileSync(path.join(repo, '.ai-code-review', 'core', 'custom.md'), '# mine\n');
+    fs.writeFileSync(path.join(repo, '.ai-code-review', 'config', 'ai-review.yaml'), 'reportLanguage: vi\ndefaultTarget: develop\nactivePacks: []\n');
 
     r = runCli(['setup', '--dir', repo], { AI_CODE_REVIEW_SKILLS: skills });
     assert.strictEqual(r.status, 0, r.stderr);
     assert.match(r.stdout, /already exists/);
-    assert.ok(fs.existsSync(path.join(repo, 'ai-code-review', 'core', 'custom.md')));
+    assert.ok(fs.existsSync(path.join(repo, '.ai-code-review', 'core', 'custom.md')));
     assert.match(readConfig(repo), /reportLanguage: vi/);
+  } finally {
+    cleanup(repo);
+    cleanup(skills);
+  }
+});
+
+test('setup adds .ai-code-review/ to the repo .gitignore (idempotent)', () => {
+  const repo = makeTempRepo();
+  const skills = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-code-review-skills-'));
+  try {
+    let r = runCli(['setup', '--dir', repo], { AI_CODE_REVIEW_SKILLS: skills });
+    assert.strictEqual(r.status, 0, r.stderr);
+
+    const gi = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
+    assert.match(gi, /\.ai-code-review\//, 'setup should gitignore the payload');
+    const count = (gi.match(/\.ai-code-review\//g) || []).length;
+    assert.strictEqual(count, 1, 'entry must not be duplicated');
+
+    // re-run setup must not duplicate the entry
+    r = runCli(['setup', '--dir', repo], { AI_CODE_REVIEW_SKILLS: skills });
+    assert.strictEqual(r.status, 0, r.stderr);
+    const gi2 = fs.readFileSync(path.join(repo, '.gitignore'), 'utf8');
+    const count2 = (gi2.match(/\.ai-code-review\//g) || []).length;
+    assert.strictEqual(count2, 1, 're-run must not duplicate the entry');
   } finally {
     cleanup(repo);
     cleanup(skills);
@@ -162,7 +186,7 @@ test('add activates a pack and copies it into the payload', () => {
 
     const r = runCli(['add', 'react', '--dir', repo], { AI_CODE_REVIEW_SKILLS: skills });
     assert.strictEqual(r.status, 0, r.stderr);
-    assert.ok(fs.existsSync(path.join(repo, 'ai-code-review', 'packs', 'react', 'pack.yaml')));
+    assert.ok(fs.existsSync(path.join(repo, '.ai-code-review', 'packs', 'react', 'pack.yaml')));
     assert.match(readConfig(repo), /- react/);
     assert.match(readConfig(repo), /- java/);
 
@@ -196,7 +220,7 @@ test('context works in a real git repo (branch scope)', () => {
 
     const r = runCli(['context', '--dir', repo, '--target', 'develop']);
     assert.strictEqual(r.status, 0, r.stderr);
-    const ctx = fs.readFileSync(path.join(repo, 'ai-code-review', 'out', 'context.md'), 'utf8');
+    const ctx = fs.readFileSync(path.join(repo, '.ai-code-review', 'out', 'context.md'), 'utf8');
     assert.match(ctx, /Changed files: 1/);
     assert.match(ctx, /Hello\.java/);
     assert.match(ctx, /Scope: branch/);

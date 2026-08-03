@@ -1,7 +1,7 @@
 # React Review — Mandatory
 
 Apply when reviewing React/TSX components. Report language follows
-`ai-code-review/config/ai-review.yaml`; technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Props & types** — props typed (TS), defaults handled, no prop-drilling abuse;

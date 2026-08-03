@@ -52,7 +52,7 @@ test('branch scope: diffs feature vs develop via merge-base', () => {
   try {
     const r = runCli(['context', '--dir', repo, '--target', 'develop']);
     assert.strictEqual(r.status, 0, r.stderr);
-    const file = path.join(repo, 'ai-code-review', 'out', 'context.md');
+    const file = path.join(repo, '.ai-code-review', 'out', 'context.md');
     const ctx = fs.readFileSync(file, 'utf8');
 
     assert.match(ctx, /Source branch: feature/);
@@ -77,7 +77,7 @@ test('staged scope: only staged changes are collected', () => {
 
     const r = runCli(['context', '--dir', repo, '--scope', 'staged']);
     assert.strictEqual(r.status, 0, r.stderr);
-    const ctx = fs.readFileSync(path.join(repo, 'ai-code-review', 'out', 'context.md'), 'utf8');
+    const ctx = fs.readFileSync(path.join(repo, '.ai-code-review', 'out', 'context.md'), 'utf8');
     assert.match(ctx, /Scope: staged/);
     assert.match(ctx, /c\.txt/);
     assert.match(ctx, /Changed files: 1/);
@@ -91,7 +91,7 @@ test('commit scope: commit:a..b is supported', () => {
   try {
     const r = runCli(['context', '--dir', repo, '--scope', `commit:${developHead}..HEAD`]);
     assert.strictEqual(r.status, 0, r.stderr);
-    const ctx = fs.readFileSync(path.join(repo, 'ai-code-review', 'out', 'context.md'), 'utf8');
+    const ctx = fs.readFileSync(path.join(repo, '.ai-code-review', 'out', 'context.md'), 'utf8');
     assert.match(ctx, /Scope: commit/);
     assert.match(ctx, /Changed files: 2/);
   } finally {
@@ -104,7 +104,7 @@ test('missing base branch is reported, not fatal', () => {
   try {
     const r = runCli(['context', '--dir', repo, '--target', 'nope']);
     assert.strictEqual(r.status, 0, r.stderr);
-    const ctx = fs.readFileSync(path.join(repo, 'ai-code-review', 'out', 'context.md'), 'utf8');
+    const ctx = fs.readFileSync(path.join(repo, '.ai-code-review', 'out', 'context.md'), 'utf8');
     assert.match(ctx, /Notes/);
     assert.match(ctx, /Base branch 'nope' not found/);
   } finally {

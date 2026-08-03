@@ -2,10 +2,10 @@
 
 ## Add a review pack (new language or variant)
 
-1. Create `ai-code-review/packs/<name>/pack.yaml` (see
+1. Create `.ai-code-review/packs/<name>/pack.yaml` (see
    [configuration.md](configuration.md#3-pack-config)) — routing globs, priority,
    test/coverage commands, and the skill list.
-2. Add skill files under `ai-code-review/packs/<name>/skills/*.md`. Each skill:
+2. Add skill files under `.ai-code-review/packs/<name>/skills/*.md`. Each skill:
    - Starts with `# <Name> Review — Mandatory`
    - Has a checklist grouped by concern
    - Ends with the finding contract: *severity, file:line from context.md,
@@ -22,11 +22,11 @@
 The whole workflow lives in the repo payload, so you can tune it per repo
 without touching the package:
 
-- `ai-code-review/core/workflow.md` — the 6 mandatory steps and guardrails
-- `ai-code-review/core/synthesizer.md` — merging, sorting, exit gate
-- `ai-code-review/core/impact-analysis.md` — GitNexus / CodeGraph / grep strategy
-- `ai-code-review/core/report-template.md` — report structure
-- `ai-code-review/config/ai-review.yaml` — language, default target, active packs
+- `.ai-code-review/core/workflow.md` — the 6 mandatory steps and guardrails
+- `.ai-code-review/core/synthesizer.md` — merging, sorting, exit gate
+- `.ai-code-review/core/impact-analysis.md` — GitNexus / CodeGraph / grep strategy
+- `.ai-code-review/core/report-template.md` — report structure
+- `.ai-code-review/config/ai-review.yaml` — language, default target, active packs
 
 > `setup --force` restores template files. To keep customizations across
 > `--force`, either edit the payload after setup or keep the package's `template/`

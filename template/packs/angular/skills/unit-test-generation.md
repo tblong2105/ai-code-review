@@ -1,7 +1,7 @@
 # Unit Test Generation — Mandatory (Jest + Angular Testing Library)
 
 Generate/update unit tests for the changed Angular code. Report language follows
-`ai-code-review/config/ai-review.yaml`; code and technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; code and technical terms in English.
 
 ## Rules
 1. **Framework**: Jest + @testing-library/angular (or TestBed) + jasmine-marbles

@@ -1,7 +1,7 @@
 # Config Review — Mandatory
 
 Review configuration and environment changes. Report language follows
-`ai-code-review/config/ai-review.yaml`; technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Secrets** — hardcoded passwords/tokens/keys/API keys in any file (code, yml,

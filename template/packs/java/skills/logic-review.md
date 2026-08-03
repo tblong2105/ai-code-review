@@ -1,7 +1,7 @@
 # Logic Review — Mandatory
 
 Review the control flow of the changed code. Report language follows
-`ai-code-review/config/ai-review.yaml`; technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Branching** — every if/else/switch/ternary: is the condition correct? Are all

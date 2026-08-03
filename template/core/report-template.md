@@ -1,6 +1,6 @@
 # Code Review Report
 
-> **Report output language: follow `ai-code-review/config/ai-review.yaml` →
+> **Report output language: follow `.ai-code-review/config/ai-review.yaml` →
 > `reportLanguage` (`en` | `vi`).** This template is written in English for
 > maintenance; the generated report MUST use the configured language. Keep only
 > mandatory items in English: file names, class/method names, paths, CLI commands,
@@ -18,8 +18,8 @@
 ## Findings
 
 > Each finding is a separate block, sorted by severity (critical → low).
-> Severity follows the definitions in `ai-code-review/config/ai-review.yaml`.
-> Each `file:line` must be quoted exactly from `ai-code-review/out/context.md`.
+> Severity follows the definitions in `.ai-code-review/config/ai-review.yaml`.
+> Each `file:line` must be quoted exactly from `.ai-code-review/out/context.md`.
 
 ### 🔴 critical — `{{file:line}}`
 - **Area:** {{area}}

@@ -1,7 +1,7 @@
 # Unit Test Generation — Mandatory (JUnit 5 + Mockito)
 
 Generate/update unit tests for the changed Java code. Report language follows
-`ai-code-review/config/ai-review.yaml`; code and technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; code and technical terms in English.
 
 ## Rules
 1. **Framework**: JUnit 5 + Mockito (assertj ok). Place tests in

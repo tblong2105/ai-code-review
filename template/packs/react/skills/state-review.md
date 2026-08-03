@@ -1,7 +1,7 @@
 # State Review — Mandatory
 
 Review state management in the changed code (hooks, context, Redux/Zustand).
-Report language follows `ai-code-review/config/ai-review.yaml`; technical terms in English.
+Report language follows `.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Immutability** — state updated immutably (no direct mutation of objects in

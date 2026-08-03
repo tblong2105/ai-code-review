@@ -10,7 +10,7 @@ Run `/ai-review` in Copilot Chat and the agent:
 3. Reviews with pack-specific skills (correctness, logic, business, config, security)
 4. Runs mandatory **impact analysis** (GitNexus / CodeGraph / manual grep)
 5. Runs **unit tests** and the pack's **coverage gate** (JaCoCo / Istanbul, C0/C1 ≥ 80%)
-6. Writes a structured report to `ai-code-review/out/review-report.md` and opens it
+6. Writes a structured report to `.ai-code-review/out/review-report.md` and opens it
 
 ## How it works
 
@@ -23,7 +23,7 @@ Run `/ai-review` in Copilot Chat and the agent:
 └──────────────────────────────────────────────────────────┘
             │ reads / orchestrates
 ┌─ Repo payload (copied per repo by `setup`) ──────────────┐
-│  ai-code-review/                                          │
+│  .ai-code-review/                                         │
 │    config/ai-review.yaml    reportLanguage, defaultTarget, activePacks
 │    core/workflow.md         the mandatory 6-step workflow
 │    core/synthesizer.md      merging + exit gate
@@ -41,12 +41,13 @@ Run `/ai-review` in Copilot Chat and the agent:
 npx @tabilo/ai-code-review setup
 ```
 
-- Copies the `ai-code-review/` payload into the repo
+- Copies the `.ai-code-review/` payload into the repo
+- Adds `.ai-code-review/` to the repo's `.gitignore` (idempotent)
 - Auto-detects `java` / `react` / `vue` / `angular` and activates the matching packs
 - Installs the 6 `/ai-review*` Agent Skills into `~/.copilot/skills/`
 - **Reload VS Code**, then type `/ai-review` in Copilot Chat
 
-> The payload (`ai-code-review/`) is often gitignored — the skills always read it
+> The payload (`.ai-code-review/`) is often gitignored — the skills always read it
 > with `includeIgnoredFiles: true`.
 
 ## Usage
@@ -60,7 +61,7 @@ npx @tabilo/ai-code-review setup
 /ai-review-help                   cheat sheet
 ```
 
-Precedence: **slash token > `ai-code-review/config/ai-review.yaml` > built-in default**.
+Precedence: **slash token > `.ai-code-review/config/ai-review.yaml` > built-in default**.
 
 ## CLI
 

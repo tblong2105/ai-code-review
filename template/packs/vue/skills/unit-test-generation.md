@@ -1,7 +1,7 @@
 # Unit Test Generation — Mandatory (Vitest + @vue/test-utils)
 
 Generate/update unit tests for the changed Vue code. Report language follows
-`ai-code-review/config/ai-review.yaml`; code and technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; code and technical terms in English.
 
 ## Rules
 1. **Framework**: Vitest + @vue/test-utils. Colocate as `*.spec.ts` or `*.test.ts`.

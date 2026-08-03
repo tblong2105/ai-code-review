@@ -1,7 +1,7 @@
 # Angular Review — Mandatory
 
 Apply when reviewing Angular code (components, services, DI, RxJS). Report
-language follows `ai-code-review/config/ai-review.yaml`; technical terms in English.
+language follows `.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Components** — `OnPush` change detection where beneficial; template bindings

@@ -8,10 +8,11 @@ const TEXT = `
 
 INSTALL (one-time, per repo)
   npx @tabilo/ai-code-review setup [--dir <repo>] [--force|-f]
-    • copies the ai-code-review/ payload (core workflow + packs + config) into the repo
+    • copies the .ai-code-review/ payload (core workflow + packs + config) into the repo
     • auto-detects java/react/vue/angular and activates matching packs
     • installs the /ai-review* Agent Skills into ~/.copilot/skills/
-    • --force restores template files (never deletes your files in ai-code-review/out)
+    • adds .ai-code-review/ to the repo's .gitignore (idempotent)
+    • --force restores template files (never deletes your files in .ai-code-review/out)
   After setup: reload VS Code, then type "/ai-review" in Copilot Chat.
 
 USAGE IN COPILOT CHAT
@@ -27,16 +28,16 @@ USAGE IN COPILOT CHAT
     report-lang:<en|vi>     report language (default from config = en)
     severity:<level>        exit-gate override: critical | high | medium
     pack:<name>             force a pack: java | react | vue | angular
-  Precedence: token > ai-code-review/config/ai-review.yaml > built-in default.
+  Precedence: token > .ai-code-review/config/ai-review.yaml > built-in default.
 
 CLI COMMANDS
   setup      copy payload + install skills (above)
   doctor     verify payload, config, packs and skills
   list       show shipped/installed/active packs + skills
   add <pack> activate a pack (java | react | vue | angular)
-  context    regenerate ai-code-review/out/context.md
+  context    regenerate .ai-code-review/out/context.md
              [--target <b>] [--source <b>] [--scope <mode>]
-  open-report  open ai-code-review/out/review-report.md in the default browser
+  open-report  open .ai-code-review/out/review-report.md in the default browser
   help       this screen
 
 EXAMPLES

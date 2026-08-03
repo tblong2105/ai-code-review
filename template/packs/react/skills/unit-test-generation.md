@@ -1,7 +1,7 @@
 # Unit Test Generation — Mandatory (Vitest + Testing Library)
 
 Generate/update unit tests for the changed React code. Report language follows
-`ai-code-review/config/ai-review.yaml`; code and technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; code and technical terms in English.
 
 ## Rules
 1. **Framework**: Vitest + @testing-library/react + @testing-library/jest-dom.

@@ -1,7 +1,7 @@
 # State Review — Mandatory
 
 Review state management in the changed code (Pinia/Vuex stores, composables,
-router guards). Report language follows `ai-code-review/config/ai-review.yaml`;
+router guards). Report language follows `.ai-code-review/config/ai-review.yaml`;
 technical terms in English.
 
 ## Check list

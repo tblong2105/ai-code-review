@@ -1,7 +1,7 @@
 # Java Code Review — Mandatory
 
 Apply when reviewing Java/Spring code. Report language follows
-`ai-code-review/config/ai-review.yaml` (`reportLanguage`); technical terms in English.
+`.ai-code-review/config/ai-review.yaml` (`reportLanguage`); technical terms in English.
 
 ## 1. Correctness
 - Null safety: every dereference must be provably non-null or guarded. Flag NPE risks.

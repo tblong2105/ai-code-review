@@ -23,30 +23,30 @@ Warn (do not fail) on unknown tokens. Precedence: **token > repo config > built-
 
 ## 2. Verify the repo payload
 
-`ai-code-review/` must exist in the repo root. If missing, STOP and tell the user:
+`.ai-code-review/` must exist in the repo root. If missing, STOP and tell the user:
 
 > Run `npx @tabilo/ai-code-review setup` at the repo root, reload VS Code, then run this again.
 
-> **IMPORTANT — `ai-code-review/` may be gitignored.** Always read anything inside
-> `ai-code-review/` with `includeIgnoredFiles: true` (or read the absolute path).
+> **IMPORTANT — `.ai-code-review/` may be gitignored.** Always read anything inside
+> `.ai-code-review/` with `includeIgnoredFiles: true` (or read the absolute path).
 > Never report "file not found" until you have retried with `includeIgnoredFiles: true`.
 
 ## 3. Read config and apply overrides
 
-1. Read `ai-code-review/config/ai-review.yaml` (includeIgnoredFiles: true) to resolve
+1. Read `.ai-code-review/config/ai-review.yaml` (includeIgnoredFiles: true) to resolve
    `reportLanguage`, `defaultTarget`, `activePacks`.
 2. Apply the token overrides from step 1.
 
 ## 4. Run the workflow with the java pack
 
-Read `ai-code-review/core/workflow.md` (includeIgnoredFiles: true) and follow it exactly.
+Read `.ai-code-review/core/workflow.md` (includeIgnoredFiles: true) and follow it exactly.
 The active pack is `java` — read its config at
-`ai-code-review/packs/java/pack.yaml` and its skills under `ai-code-review/packs/java/skills/`.
+`.ai-code-review/packs/java/pack.yaml` and its skills under `.ai-code-review/packs/java/skills/`.
 
 ## 5. Output
 
-- Write the report ONLY inside `ai-code-review/out/` (e.g. `ai-code-review/out/review-report.md`).
-  Everything else in `ai-code-review/` is READ-ONLY.
+- Write the report ONLY inside `.ai-code-review/out/` (e.g. `.ai-code-review/out/review-report.md`).
+  Everything else in `.ai-code-review/` is READ-ONLY.
 - After writing, open the report in the default browser, or run
   `npx @tabilo/ai-code-review open-report --dir <repoRoot>`:
   - Windows: `start "" "<abs path>"` | macOS: `open "<abs path>"` | Linux: `xdg-open "<abs path>"`

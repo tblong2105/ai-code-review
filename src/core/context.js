@@ -2,7 +2,7 @@
 
 /**
  * Cross-platform git context collector (replaces the legacy PowerShell
- * scripts/review-context.ps1). Produces <repo>/ai-code-review/out/context.md —
+ * scripts/review-context.ps1). Produces <repo>/.ai-code-review/out/context.md —
  * the single diff source the review agent reads.
  */
 

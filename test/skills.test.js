@@ -37,7 +37,7 @@ test('skill bodies reference the payload check and includeIgnoredFiles guidance'
   for (const name of REVIEW_SKILLS) {
     const text = fs.readFileSync(path.join(SKILLS_DIR, name, 'SKILL.md'), 'utf8');
     assert.match(text, /includeIgnoredFiles: true/, name);
-    assert.match(text, /ai-code-review\/config\/ai-review\.yaml/, name);
+    assert.match(text, /\.ai-code-review\/config\/ai-review\.yaml/, name);
     assert.match(text, /core\/workflow\.md/, name);
     assert.match(text, /review-report\.md/, name);
   }

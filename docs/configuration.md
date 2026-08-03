@@ -23,9 +23,9 @@ Examples:
 /ai-review scope:commit:abc123..def456
 ```
 
-Precedence: **token > `ai-code-review/config/ai-review.yaml` > built-in default**.
+Precedence: **token > `.ai-code-review/config/ai-review.yaml` > built-in default**.
 
-## 2. Repo config — `ai-code-review/config/ai-review.yaml`
+## 2. Repo config — `.ai-code-review/config/ai-review.yaml`
 
 ```yaml
 reportLanguage: en        # en | vi — report output language
@@ -38,7 +38,7 @@ Also embedded (read by the agent): severity definitions, the exit gate, and the
 large-diff threshold. The CLI reads only the three keys above (minimal parser,
 no dependencies).
 
-## 3. Pack config — `ai-code-review/packs/<pack>/pack.yaml`
+## 3. Pack config — `.ai-code-review/packs/<pack>/pack.yaml`
 
 ```yaml
 name: java              # pack id

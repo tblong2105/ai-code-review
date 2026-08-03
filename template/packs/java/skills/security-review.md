@@ -1,7 +1,7 @@
 # Security Review — Mandatory
 
 Review the changed code for security issues. Report language follows
-`ai-code-review/config/ai-review.yaml`; technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **Injection** — SQL (JdbcTemplate, native query, concatenation), NoSQL, OS

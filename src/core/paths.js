@@ -27,8 +27,9 @@ function skillDir(name) {
 }
 
 // Repo payload — always copied by `setup` so the workflow + packs are per-repo.
+// Hidden folder (`.ai-code-review`) so it can be gitignored cleanly.
 function payloadDir(repoRoot) {
-  return path.join(repoRoot, 'ai-code-review');
+  return path.join(repoRoot, '.ai-code-review');
 }
 
 function outDir(repoRoot) {

@@ -1,7 +1,7 @@
 # Security Review — Mandatory (Web)
 
 Review the changed code for web security issues. Report language follows
-`ai-code-review/config/ai-review.yaml`; technical terms in English.
+`.ai-code-review/config/ai-review.yaml`; technical terms in English.
 
 ## Check list
 1. **XSS** — `dangerouslySetInnerHTML`, `v-html`, innerHTML with user data,

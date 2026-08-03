@@ -1,4 +1,4 @@
-<!-- PR comment template. Output language follows ai-code-review/config/ai-review.yaml
+<!-- PR comment template. Output language follows .ai-code-review/config/ai-review.yaml
      (reportLanguage: en | vi). Keep file/class/method names, paths, CLI commands,
      severity labels and technical terms in English. -->
 

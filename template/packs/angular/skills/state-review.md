@@ -1,7 +1,7 @@
 # State Review — Mandatory
 
 Review state management in the changed code (NgRx store/effects or services as
-state holders). Report language follows `ai-code-review/config/ai-review.yaml`;
+state holders). Report language follows `.ai-code-review/config/ai-review.yaml`;
 technical terms in English.
 
 ## Check list

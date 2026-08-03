@@ -19,7 +19,7 @@ function run(opts) {
   const installed = fs.existsSync(packsDir)
     ? fs.readdirSync(packsDir).filter((p) => fs.existsSync(path.join(packsDir, p, 'pack.yaml')))
     : [];
-  console.log(`  • Installed in ai-code-review/packs: ${installed.length ? installed.join(', ') : '(none — run setup)'}`);
+  console.log(`  • Installed in .ai-code-review/packs: ${installed.length ? installed.join(', ') : '(none — run setup)'}`);
 
   let cfg = { activePacks: [] };
   if (fs.existsSync(path.join(dest, 'config', 'ai-review.yaml'))) {

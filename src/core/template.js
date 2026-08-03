@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-// The template payload shipped with the package (copied per-repo as ai-code-review/).
+// The template payload shipped with the package (copied per-repo as .ai-code-review/).
 const TEMPLATE_DIR = path.join(__dirname, '..', '..', 'template');
 // The Agent Skill templates shipped with the package (installed to ~/.copilot/skills/).
 const SKILLS_DIR = path.join(__dirname, '..', '..', 'skills');
