@@ -27,7 +27,7 @@ function fail(msg) {
 }
 
 function parseArgs(argv) {
-  const out = { _: [], dir: null, force: false, target: null, source: null, scope: null, file: null };
+  const out = { _: [], dir: null, force: false, target: null, source: null, scope: null, file: null, flags: {} };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--dir' || a === '-d') out.dir = argv[++i] ? path.resolve(argv[i]) : null;

@@ -52,6 +52,12 @@ test('unknown command fails', () => {
   assert.match(r.stderr, /unknown command/);
 });
 
+test('unknown flags do not crash the parser', () => {
+  const r = runCli(['help', '-x', '--bogus']);
+  assert.strictEqual(r.status, 0, r.stderr);
+  assert.match(r.stdout, /setup/);
+});
+
 test('setup copies payload and installs skills flat (name == dir)', () => {
   const repo = makeTempRepo();
   const skills = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-code-review-skills-'));
