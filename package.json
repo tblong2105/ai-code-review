@@ -43,10 +43,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tblong2105/tbl-ai-code-review.git"
+    "url": "git+https://github.com/tblong2105/ai-code-review.git"
   },
   "bugs": {
-    "url": "https://github.com/tblong2105/tbl-ai-code-review/issues"
+    "url": "https://github.com/tblong2105/ai-code-review/issues"
   },
-  "homepage": "https://github.com/tblong2105/tbl-ai-code-review#readme"
+  "homepage": "https://github.com/tblong2105/ai-code-review#readme"
 }
