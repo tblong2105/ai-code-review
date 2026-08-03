@@ -1,0 +1,61 @@
+name: java
+language: java
+routing:
+  java:
+    - "**/*.java"
+    - "**/src/main/java/**"
+    - "**/src/test/java/**"
+  logic:
+    - "**/*Service*.java"
+    - "**/*Controller*.java"
+    - "**/*Validator*.java"
+    - "**/*Handler*.java"
+    - "**/*Helper*.java"
+    - "**/service/**"
+    - "**/handler/**"
+    - "**/util/**"
+  business:
+    - "**/*Payment*.java"
+    - "**/*Order*.java"
+    - "**/*Invoice*.java"
+    - "**/*Pricing*.java"
+    - "**/*Permission*.java"
+    - "**/domain/**"
+    - "**/policy/**"
+    - "**/biz/**"
+  config:
+    - "**/application*.yml"
+    - "**/application*.yaml"
+    - "**/application*.properties"
+    - "**/*.properties"
+    - "**/pom.xml"
+    - "**/build.gradle*"
+    - "**/Dockerfile*"
+    - "**/docker-compose*.yml"
+    - "**/.env*"
+    - "**/*.xml"
+  security:
+    - "**/*Security*.java"
+    - "**/*Auth*.java"
+    - "**/*Token*.java"
+    - "**/filter/**"
+    - "**/config/SecurityConfig*"
+    - "**/security/**"
+priority: [business, security, logic, java, config]
+test:
+  command: "mvn -q test"
+  framework: junit5
+coverage:
+  tool: jacoco
+  command: "mvn test jacoco:report"
+  reportPath: target/site/jacoco/index.html
+  c0: 80
+  c1: 80
+  scope: changedClasses
+skills:
+  - java-review
+  - logic-review
+  - business-review
+  - config-review
+  - security-review
+  - unit-test-generation

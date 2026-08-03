@@ -1,0 +1,31 @@
+# =============================================================
+# ai-code-review configuration (repo-level)
+# Read by the /ai-review skill (with includeIgnoredFiles: true)
+# =============================================================
+
+# Report output language: en | vi | ...
+reportLanguage: en
+
+# Default base branch to diff against when no target: token is given
+defaultTarget: develop
+
+# Packs enabled for this repo: java | react | vue | angular
+# (auto-detected at setup; add more with: npx @tabilo/ai-code-review add <pack>)
+activePacks: []
+
+# ---------- Severity definitions (used by the agent) ----------
+# critical: data loss, wrong money, security breach (SQLi, auth bypass, secret leak),
+#           or a bug that breaks the main feature. MUST be fixed before merge.
+# high: bug affecting the main flow or many users, clear regression, or an
+#       exploitable security risk. Should be fixed before merge.
+# medium: edge-case bug, missing validation, code smell affecting maintainability,
+#         or an interaction issue between 2 modules.
+# low: style, naming, docs, missing tests, best practice not applied but not causing errors.
+
+# ---------- Exit gate ----------
+# >=1 critical OR >=2 high -> "Request changes"
+# no critical/high but has medium/low -> "Approve with comments"
+# no critical/high/medium -> "Approve"
+
+# ---------- Large diff threshold ----------
+# maxFiles: 30 | maxLoc: 1500 (beyond this, review in priority order and note it)

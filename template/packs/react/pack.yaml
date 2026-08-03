@@ -1,0 +1,51 @@
+name: react
+language: typescript
+routing:
+  react:
+    - "**/*.tsx"
+    - "**/*.jsx"
+    - "**/src/components/**"
+    - "**/src/pages/**"
+    - "**/src/app/**"
+    - "**/src/features/**"
+  state:
+    - "**/hooks/**"
+    - "**/*.store.*"
+    - "**/*Store*"
+    - "**/src/state/**"
+    - "**/src/redux/**"
+    - "**/src/store/**"
+    - "**/src/context/**"
+  config:
+    - "**/package.json"
+    - "**/vite.config.*"
+    - "**/next.config.*"
+    - "**/.eslintrc*"
+    - "**/eslint.config.*"
+    - "**/tsconfig*.json"
+    - "**/.env*"
+    - "**/Dockerfile*"
+  security:
+    - "**/*Auth*"
+    - "**/*Token*"
+    - "**/src/api/**"
+    - "**/src/services/**"
+    - "**/middleware*"
+    - "**/*.middleware.*"
+priority: [security, state, react, config]
+test:
+  command: "npx vitest run"
+  framework: vitest
+coverage:
+  tool: istanbul
+  command: "npx vitest run --coverage"
+  reportPath: coverage/coverage-summary.json
+  c0: 80
+  c1: 80
+  scope: changedFiles
+skills:
+  - react-review
+  - state-review
+  - config-review
+  - security-review
+  - unit-test-generation

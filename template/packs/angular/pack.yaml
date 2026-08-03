@@ -1,0 +1,44 @@
+name: angular
+language: typescript
+routing:
+  angular:
+    - "**/src/app/**/*.ts"
+    - "**/*.component.ts"
+    - "**/*.directive.ts"
+    - "**/*.pipe.ts"
+  state:
+    - "**/*.store.ts"
+    - "**/*.effects.ts"
+    - "**/*.reducer.ts"
+    - "**/*.selectors.ts"
+    - "**/*.service.ts"
+    - "**/*.guard.ts"
+  config:
+    - "**/package.json"
+    - "**/angular.json"
+    - "**/tsconfig*.json"
+    - "**/.env*"
+    - "**/environment*.ts"
+    - "**/Dockerfile*"
+  security:
+    - "**/*Auth*"
+    - "**/*Token*"
+    - "**/interceptors/**"
+    - "**/src/app/api/**"
+priority: [security, state, angular, config]
+test:
+  command: "npx jest"
+  framework: jest
+coverage:
+  tool: istanbul
+  command: "npx jest --coverage"
+  reportPath: coverage/coverage-summary.json
+  c0: 80
+  c1: 80
+  scope: changedFiles
+skills:
+  - angular-review
+  - state-review
+  - config-review
+  - security-review
+  - unit-test-generation
