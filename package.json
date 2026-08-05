@@ -1,13 +1,14 @@
 {
   "name": "@tabilo/ai-code-review",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Reusable, multi-language AI code-review workflow for VS Code Copilot. Installs /ai-review Agent Skills (java, react, vue, angular packs) plus a per-repo .ai-code-review/ payload: git context collection, routing, impact analysis, tests, coverage gate and a structured report.",
   "bin": {
     "ai-code-review": "bin/cli.js"
   },
   "main": "bin/cli.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "postinstall": "node bin/auto-setup.js"
   },
   "engines": {
     "node": ">=18.0.0"
