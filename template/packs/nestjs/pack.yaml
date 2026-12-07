@@ -1,0 +1,58 @@
+name: nestjs
+language: typescript
+routing:
+  nestjs:
+    - "**/src/**/*.ts"
+    - "**/*.controller.ts"
+    - "**/*.module.ts"
+    - "**/*.service.ts"
+    - "**/*.provider.ts"
+    - "**/*.gateway.ts"
+    - "**/*.resolver.ts"
+  api:
+    - "**/*.controller.ts"
+    - "**/*.dto.ts"
+    - "**/*.pipe.ts"
+    - "**/*.filter.ts"
+    - "**/*.interceptor.ts"
+    - "**/*.middleware.ts"
+  data:
+    - "**/*.entity.ts"
+    - "**/*.repository.ts"
+    - "**/*.schema.ts"
+    - "**/*.model.ts"
+    - "**/migrations/**"
+    - "**/prisma/schema.prisma"
+  config:
+    - "**/package.json"
+    - "**/nest-cli.json"
+    - "**/tsconfig*.json"
+    - "**/.env*"
+    - "**/*.config.ts"
+    - "**/config/**"
+    - "**/Dockerfile*"
+  security:
+    - "**/*.guard.ts"
+    - "**/*.strategy.ts"
+    - "**/auth/**"
+    - "**/*Auth*"
+    - "**/*Token*"
+    - "**/*.decorator.ts"
+priority: [security, data, api, nestjs, config]
+test:
+  command: "npx jest"
+  framework: jest
+coverage:
+  tool: istanbul
+  command: "npx jest --coverage --coverageReporters=json-summary --coverageReporters=text"
+  reportPath: coverage/coverage-summary.json
+  c0: 80
+  c1: 80
+  scope: changedFiles
+skills:
+  - nestjs-review
+  - api-review
+  - data-review
+  - config-review
+  - security-review
+  - unit-test-generation

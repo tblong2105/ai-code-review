@@ -17,6 +17,14 @@ function fail(msg) {
   process.exit(1);
 }
 
+function dependsOnNest(pkgFile) {
+  try {
+    return fs.readFileSync(pkgFile, 'utf8').includes('"@nestjs/core"');
+  } catch {
+    return false;
+  }
+}
+
 /** Cheap language detection over the repo tree (used to pre-activate packs). */
 function detectLanguages(repoRoot) {
   const found = new Set();
@@ -41,6 +49,7 @@ function detectLanguages(repoRoot) {
       else if (rel.endsWith('.jsx') || rel.endsWith('.tsx')) found.add('react');
       else if (rel.endsWith('.vue')) found.add('vue');
       else if (rel === 'angular.json') found.add('angular');
+      else if (e.name === 'nest-cli.json' || (e.name === 'package.json' && dependsOnNest(path.join(dir, e.name)))) found.add('nestjs');
     }
   }
   if (fs.existsSync(repoRoot)) walk(repoRoot);

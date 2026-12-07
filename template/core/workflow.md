@@ -52,7 +52,7 @@
 
 1. If changed code has no test → generate tests per the pack's
    `unit-test-generation.md` skill (JUnit 5 + Mockito for java, Vitest/Jest for
-   frontend packs).
+   frontend packs, Jest + `@nestjs/testing` for nestjs).
 2. Run the pack's test command (`pack.yaml` → `test.command`), e.g.
    `mvn -q test`, `npx vitest run`, `npx jest`.
 3. Record the outcome in the report (pass/fail, counts). Do NOT fake results.

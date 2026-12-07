@@ -18,7 +18,7 @@ The trailing text after `/ai-review` is a list of space-separated `key:value` to
 - `scope:<mode>` — `branch` (default) | `staged` | `working` | `commit:<a>..<b>`
 - `report-lang:<code>` — `en` | `vi` (default from config, fallback `en`)
 - `severity:<level>` — exit-gate override: `critical` | `high` | `medium`
-- `pack:<name>` — force a pack (`java`|`react`|`vue`|`angular`); otherwise auto-detect from changed files
+- `pack:<name>` — force a pack (`java`|`react`|`vue`|`angular`|`nestjs`); otherwise auto-detect from changed files
 
 Warn (do not fail) on unknown tokens. Precedence: **token > repo config > built-in default**.
 

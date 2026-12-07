@@ -19,11 +19,11 @@ the package.
 
 ## ✨ Features
 
-- **6 Agent Skills** installed to `~/.copilot/skills/`:
+- **7 Agent Skills** installed to `~/.copilot/skills/`:
   `/ai-review`, `/ai-review-java`, `/ai-review-react`, `/ai-review-vue`,
-  `/ai-review-angular`, `/ai-review-help`
-- **4 language packs**: `java` (JaCoCo coverage gate) and `react` / `vue` / `angular`
-  (Istanbul coverage gate)
+  `/ai-review-angular`, `/ai-review-nestjs`, `/ai-review-help`
+- **5 language packs**: `java` (JaCoCo coverage gate), `react` / `vue` / `angular`
+  and the `nestjs` backend pack (Istanbul coverage gate)
 - **Per-repo payload** `.ai-code-review/` — the workflow, packs, config and report
   template live in the repo and can be customized freely
 - **Cross-platform git context** — collects diffs with plain Node.js (no PowerShell
@@ -51,6 +51,7 @@ the package.
 - [Report & Verdict](#report--verdict)
 - [Extending](#extending)
 - [Troubleshooting](#troubleshooting)
+- [DeepSeek Harness (dsh) plugin](#deepseek-harness-dsh-plugin)
 - [Docs](#docs)
 - [License](#license)
 
@@ -63,7 +64,7 @@ the package.
 | **Node.js** | ≥ 18 (≥ 16 for the package itself, 18+ recommended) |
 | **VS Code** | latest, with the **GitHub Copilot Chat** extension (Agent Skills support) |
 | **git** | on `PATH` (used for diff collection) |
-| **Language toolchain** | `mvn` for Java, `npm`/`node` for frontend packs (needed for tests & coverage) |
+| **Language toolchain** | `mvn` for Java, `npm`/`node` for frontend and nestjs packs (needed for tests & coverage) |
 
 ---
 
@@ -74,6 +75,7 @@ the package.
 │  ~/.copilot/skills/ai-review/SKILL.md                     │  ← /ai-review slash command
 │  ~/.copilot/skills/ai-review-java/SKILL.md                │  ← force java pack
 │  ~/.copilot/skills/ai-review-react|vue|angular/SKILL.md   │  ← force frontend pack
+│  ~/.copilot/skills/ai-review-nestjs/SKILL.md              │  ← force nestjs pack
 │  ~/.copilot/skills/ai-review-help/SKILL.md                │  ← cheat sheet
 └───────────────────────────────────────────────────────────┘
             │ reads / orchestrates
@@ -114,11 +116,11 @@ npx @tabilo/ai-code-review setup
    template files — your `out/` reports are never deleted).
 2. **Creates `.ai-code-review/out/`** — generated reports live here.
 3. **Scans the repo** and auto-activates the matching packs (`java`, `react`,
-   `vue`, `angular`).
+   `vue`, `angular`, `nestjs`).
 4. **Writes `.ai-code-review/config/ai-review.yaml`** if missing.
 5. **Adds `.ai-code-review/` to the repo's `.gitignore`** (idempotent — never
    duplicates the entry).
-6. **Installs the 6 skills** into `~/.copilot/skills/` (idempotent: identical
+6. **Installs the 7 skills** into `~/.copilot/skills/` (idempotent: identical
    files are skipped, changed files are updated).
 
 Then:
@@ -175,6 +177,7 @@ runs impact analysis + tests + coverage, and writes
 | `/ai-review-react` | Force the `react` pack |
 | `/ai-review-vue` | Force the `vue` pack |
 | `/ai-review-angular` | Force the `angular` pack |
+| `/ai-review-nestjs` | Force the `nestjs` pack |
 | `/ai-review-help` | Show the cheat sheet in chat |
 
 ### Options (tokens)
@@ -189,7 +192,7 @@ on the **first** `:`):
 | `scope:<mode>` | `branch` \| `staged` \| `working` \| `commit:<a>..<b>` | `branch` | what to review |
 | `report-lang:<code>` | `en` \| `vi` | config `reportLanguage` → `en` | report language |
 | `severity:<level>` | `critical` \| `high` \| `medium` | built-in gate | override the exit-gate severity levels |
-| `pack:<name>` | `java` \| `react` \| `vue` \| `angular` | auto-detect | force a specific pack |
+| `pack:<name>` | `java` \| `react` \| `vue` \| `angular` \| `nestjs` | auto-detect | force a specific pack |
 
 **Precedence:** slash token > `.ai-code-review/config/ai-review.yaml` > built-in default.
 
@@ -244,7 +247,7 @@ All commands run through npx: `npx @tabilo/ai-code-review <command> [options]`.
 | `setup` | Copy the `.ai-code-review/` payload into the repo, gitignore it, and install the Agent Skills | `--dir <repo>`, `--force` / `-f` |
 | `doctor` | Verify payload, config, packs and skills are in place | `--dir <repo>` |
 | `list` | Show shipped/installed/active packs and skill install state | `--dir <repo>` |
-| `add <pack>` | Activate a pack (`java` \| `react` \| `vue` \| `angular`) | `--dir <repo>`, `--force` / `-f` |
+| `add <pack>` | Activate a pack (`java` \| `react` \| `vue` \| `angular` \| `nestjs`) | `--dir <repo>`, `--force` / `-f` |
 | `context` | Regenerate `.ai-code-review/out/context.md` (the diff source) | `--dir <repo>`, `--target <b>`, `--source <b>`, `--scope <m>` |
 | `open-report` | Open the latest report in the default browser | `--dir <repo>`, `--file <path>` |
 | `help` | Print the command summary + slash-command tokens | — |
@@ -453,6 +456,26 @@ The whole workflow lives in the repo payload, so it's customizable per repo:
 - [Commands](docs/commands.md)
 - [Configuration](docs/configuration.md)
 - [Extending](docs/extending.md)
+
+## DeepSeek Harness (dsh) plugin
+
+The same review engine powers a **DeepSeek Harness** plugin in
+[`dsh-plugin/`](dsh-plugin/README.md). Instead of Copilot Agent Skills, it registers
+one dsh tool — **`ai_code_review`** (action `review` | `context`) — that reuses the
+dependency-free Node.js engine (diff collection, pack routing, test/coverage gate,
+impact analysis) and returns the data as an object for the DeepSeek model to review.
+The model reads the collected context + pack checklists and writes
+`.ai-code-review/out/review-report.md` itself (via the dsh fs tool). Works on both
+`dsh web` and `dsh headless`.
+
+```powershell
+dsh plugin --profile web add @tabilo/ai-code-review-dsh
+```
+
+Then in chat: *"Review this branch with the ai_code_review tool."* See
+[`dsh-plugin/README.md`](dsh-plugin/README.md) for the full parameter list and the
+returned object shape. The Copilot flow (`skills/`, `bin/`, `setup`) is untouched —
+the plugin is purely additive.
 
 ## License
 

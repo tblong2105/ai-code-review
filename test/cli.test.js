@@ -14,6 +14,7 @@ const SKILL_NAMES = [
   'ai-review-react',
   'ai-review-vue',
   'ai-review-angular',
+  'ai-review-nestjs',
   'ai-review-help',
 ];
 
@@ -172,9 +173,34 @@ test('list shows packs and activation state', () => {
     assert.match(r.stdout, /react/);
     assert.match(r.stdout, /vue/);
     assert.match(r.stdout, /angular/);
+    assert.match(r.stdout, /nestjs/);
   } finally {
     cleanup(repo);
     cleanup(skills);
+  }
+});
+
+test('setup auto-activates nestjs from @nestjs/core or nest-cli.json', () => {
+  const skills = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-code-review-skills-'));
+  const byDep = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-code-review-repo-'));
+  const byCli = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-code-review-repo-'));
+  const plainTs = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-code-review-repo-'));
+  try {
+    fs.writeFileSync(path.join(byDep, 'package.json'), JSON.stringify({ dependencies: { '@nestjs/core': '^10.0.0' } }));
+    fs.writeFileSync(path.join(byCli, 'nest-cli.json'), '{}');
+    fs.writeFileSync(path.join(plainTs, 'package.json'), JSON.stringify({ dependencies: { express: '^4.0.0' } }));
+
+    for (const repo of [byDep, byCli]) {
+      const r = runCli(['setup', '--dir', repo], { AI_CODE_REVIEW_SKILLS: skills });
+      assert.strictEqual(r.status, 0, r.stderr);
+      assert.match(readConfig(repo), /- nestjs/);
+    }
+
+    const r = runCli(['setup', '--dir', plainTs], { AI_CODE_REVIEW_SKILLS: skills });
+    assert.strictEqual(r.status, 0, r.stderr);
+    assert.doesNotMatch(readConfig(plainTs), /- nestjs/);
+  } finally {
+    for (const d of [skills, byDep, byCli, plainTs]) cleanup(d);
   }
 });
 

@@ -6,7 +6,7 @@ by **Agent Skills** (the same mechanism GitNexus uses — no more `.prompt.md` f
 Run `/ai-review` in Copilot Chat and the agent:
 
 1. Collects the git diff vs a base branch (cross-platform, no PowerShell needed)
-2. Routes changed files to a language pack (`java`, `react`, `vue`, `angular`)
+2. Routes changed files to a language pack (`java`, `react`, `vue`, `angular`, `nestjs`)
 3. Reviews with pack-specific skills (correctness, logic, business, config, security)
 4. Runs mandatory **impact analysis** (GitNexus / CodeGraph / manual grep)
 5. Runs **unit tests** and the pack's **coverage gate** (JaCoCo / Istanbul, C0/C1 ≥ 80%)
@@ -19,6 +19,7 @@ Run `/ai-review` in Copilot Chat and the agent:
 │  ~/.copilot/skills/ai-review/SKILL.md                    │  ← /ai-review slash command
 │  ~/.copilot/skills/ai-review-java/SKILL.md               │  ← force java pack
 │  ~/.copilot/skills/ai-review-react|vue|angular/SKILL.md  │  ← force frontend pack
+│  ~/.copilot/skills/ai-review-nestjs/SKILL.md             │  ← force nestjs pack
 │  ~/.copilot/skills/ai-review-help/SKILL.md               │  ← cheat sheet
 └──────────────────────────────────────────────────────────┘
             │ reads / orchestrates
@@ -43,7 +44,7 @@ npx @tabilo/ai-code-review setup
 
 - Copies the `.ai-code-review/` payload into the repo
 - Adds `.ai-code-review/` to the repo's `.gitignore` (idempotent)
-- Auto-detects `java` / `react` / `vue` / `angular` and activates the matching packs
+- Auto-detects `java` / `react` / `vue` / `angular` / `nestjs` and activates the matching packs
 - Installs the 6 `/ai-review*` Agent Skills into `~/.copilot/skills/`
 - **Reload VS Code**, then type `/ai-review` in Copilot Chat
 
@@ -69,7 +70,7 @@ Precedence: **slash token > `.ai-code-review/config/ai-review.yaml` > built-in d
 setup [--force]        copy payload + install skills
 doctor                 check payload, config, packs, skills
 list                   show packs and their activation state
-add <pack>             activate a pack (java | react | vue | angular)
+add <pack>             activate a pack (java | react | vue | angular | nestjs)
 context [--target <b>] [--scope <m>]   regenerate out/context.md
 open-report            open the last report in the browser
 help

@@ -3,7 +3,7 @@
 const os = require('os');
 const path = require('path');
 
-// The 6 Agent Skills installed by this package. The `name` in each SKILL.md
+// The 7 Agent Skills installed by this package. The `name` in each SKILL.md
 // frontmatter MUST equal the directory name (flat, no namespace prefix — a
 // prefix like `@tabilo/...` would make VS Code silently fail to load the skill).
 const SKILL_NAMES = [
@@ -12,6 +12,7 @@ const SKILL_NAMES = [
   'ai-review-react',
   'ai-review-vue',
   'ai-review-angular',
+  'ai-review-nestjs',
   'ai-review-help',
 ];
 

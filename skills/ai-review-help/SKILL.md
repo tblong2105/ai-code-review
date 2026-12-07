@@ -12,6 +12,7 @@ argument-hint: ""
 - `/ai-review-react` — force the react pack
 - `/ai-review-vue` — force the vue pack
 - `/ai-review-angular` — force the angular pack
+- `/ai-review-nestjs` — force the nestjs pack
 - `/ai-review-help` — this sheet
 
 ## Tokens (after the command, space-separated `key:value`)
@@ -20,7 +21,7 @@ argument-hint: ""
 - `scope:<mode>` — `branch` | `staged` | `working` | `commit:<a>..<b>` (default `branch`)
 - `report-lang:<en|vi>` — report language (default from config = `en`)
 - `severity:<critical|high|medium>` — exit-gate override
-- `pack:<java|react|vue|angular>` — force a pack
+- `pack:<java|react|vue|angular|nestjs>` — force a pack
 
 Precedence: **token > .ai-code-review/config/ai-review.yaml > built-in default**.
 
