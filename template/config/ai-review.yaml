@@ -9,7 +9,7 @@ reportLanguage: en
 # Default base branch to diff against when no target: token is given
 defaultTarget: develop
 
-# Packs enabled for this repo: java | react | vue | angular
+# Packs enabled for this repo: java | react | vue | angular | nestjs
 # (auto-detected at setup; add more with: npx @tabilo/ai-code-review add <pack>)
 activePacks: []
 

@@ -20,9 +20,9 @@ What it does:
    (`core/`, `packs/`, `config/`, `out/.gitkeep`). Skipped if the payload already
    exists (unless `--force`).
 2. Creates `.ai-code-review/out/` (reports live here).
-3. Scans the repo and activates matching packs (`java`, `react`, `vue`, `angular`).
+3. Scans the repo and activates matching packs (`java`, `react`, `vue`, `angular`, `nestjs`).
 4. Writes `.ai-code-review/config/ai-review.yaml` if missing (or with `--force`).
-5. Installs the 6 skills into `~/.copilot/skills/` (idempotent — identical files
+5. Installs the 7 skills into `~/.copilot/skills/` (idempotent — identical files
    are skipped, changed files are updated).
 
 After setup: **reload VS Code**, then type `/ai-review` in Copilot Chat.

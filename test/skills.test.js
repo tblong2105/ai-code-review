@@ -10,7 +10,7 @@ const { parseYaml } = require('../src/core/configLoader');
 const ROOT = path.join(__dirname, '..');
 const SKILLS_DIR = path.join(ROOT, 'skills');
 const TEMPLATE_DIR = path.join(ROOT, 'template');
-const REVIEW_SKILLS = ['ai-review', 'ai-review-java', 'ai-review-react', 'ai-review-vue', 'ai-review-angular'];
+const REVIEW_SKILLS = ['ai-review', 'ai-review-java', 'ai-review-react', 'ai-review-vue', 'ai-review-angular', 'ai-review-nestjs'];
 
 function frontmatter(file) {
   const text = fs.readFileSync(file, 'utf8');
@@ -46,7 +46,7 @@ test('skill bodies reference the payload check and includeIgnoredFiles guidance'
 test('every pack parses and lists existing skill files', () => {
   const packsDir = path.join(TEMPLATE_DIR, 'packs');
   const packs = fs.readdirSync(packsDir).filter((p) => fs.existsSync(path.join(packsDir, p, 'pack.yaml')));
-  assert.deepStrictEqual(packs.sort(), ['angular', 'java', 'react', 'vue']);
+  assert.deepStrictEqual(packs.sort(), ['angular', 'java', 'nestjs', 'react', 'vue']);
 
   for (const name of packs) {
     const cfg = parseYaml(fs.readFileSync(path.join(packsDir, name, 'pack.yaml'), 'utf8'));

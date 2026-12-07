@@ -1,0 +1,6 @@
+# dsh bundle patch: inserts this plugin into a profile's layer stack.
+# Driven automatically by `dsh plugin --profile <name> add @tabilo/ai-code-review-dsh`
+# because package.json declares `dsh.bundle.patch` pointing here.
+- insert:
+    - id: ai-code-review-dsh
+      name: '@tabilo/ai-code-review-dsh'

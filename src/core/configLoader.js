@@ -129,7 +129,7 @@ function write(repoRoot, cfg) {
     '# Default base branch to diff against when no target: token is given',
     `defaultTarget: ${merged.defaultTarget}`,
     '',
-    '# Packs enabled for this repo: java | react | vue | angular',
+    '# Packs enabled for this repo: java | react | vue | angular | nestjs',
     'activePacks:',
     ...merged.activePacks.map((p) => `  - ${p}`),
     '',

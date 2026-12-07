@@ -12,7 +12,7 @@ Space-separated `key:value` tokens after the slash command
 | `scope:<mode>` | `branch` \| `staged` \| `working` \| `commit:<a>..<b>` | what to review |
 | `report-lang:<code>` | `en` \| `vi` | report language |
 | `severity:<level>` | `critical` \| `high` \| `medium` | exit-gate override |
-| `pack:<name>` | `java` \| `react` \| `vue` \| `angular` | force a pack |
+| `pack:<name>` | `java` \| `react` \| `vue` \| `angular` \| `nestjs` | force a pack |
 
 Examples:
 
